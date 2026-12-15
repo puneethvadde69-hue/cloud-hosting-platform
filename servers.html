@@ -206,6 +206,17 @@ function render() {
     const actions = document.createElement("div");
     actions.className = "actions";
 
+    
+const manage = document.createElement("button");
+manage.textContent = "Manage";
+manage.style.background = "#2563eb";
+manage.onclick = () => {
+  window.location.href =
+    "console.html?server=" + encodeURIComponent(s.id);
+};
+actions.appendChild(manage);
+
+
     for (const [label, action] of [
       ["Start", "start"],
       ["Stop", "stop"],
