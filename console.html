@@ -72,7 +72,64 @@ real servers. Do not enter passwords or secret tokens.
 <script>
 const output=document.getElementById("output");
 const statusLabel=document.getElementById("status");
-let running=false;
+
+const params = new URLSearchParams(window.location.search);
+const serverId = params.get("server");
+const storageKey = "cloudpanel_demo_servers_v1";
+
+let selectedServer = null;
+
+try {
+  const servers = JSON.parse(
+    localStorage.getItem(storageKey) || "[]"
+  );
+
+  if (Array.isArray(servers)) {
+    selectedServer = servers.find(s => s.id === serverId);
+  }
+} catch (error) {
+  console.error("Could not load demo servers", error);
+}
+
+if (selectedServer) {
+  document.querySelector("main h1").textContent =
+    selectedServer.name + " — Console";
+
+  document.querySelector("main > p").textContent =
+    selectedServer.type + " | " +
+    selectedServer.ram + " GB RAM";
+}
+
+let running = selectedServer
+  ? selectedServer.status === "Running (Demo)"
+  : false;
+
+function saveServerStatus() {
+  if (!selectedServer) return;
+
+  try {
+    const servers = JSON.parse(
+      localStorage.getItem(storageKey) || "[]"
+    );
+
+    if (!Array.isArray(servers)) return;
+
+    const server = servers.find(s => s.id === serverId);
+    if (!server) return;
+
+    server.status = running
+      ? "Running (Demo)"
+      : "Stopped";
+
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify(servers)
+    );
+  } catch (error) {
+    console.error("Could not save server status", error);
+  }
+}
+
 
 function log(message){
   const line=document.createElement("div");
