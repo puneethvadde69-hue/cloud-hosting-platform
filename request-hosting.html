@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudPanel | Request Hosting</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#0b1120;color:#f8fafc;
+  font-family:Arial,sans-serif;padding:30px 15px;
+}
+.container{max-width:570px;margin:35px auto}
+.card{
+  background:#172338;border:1px solid #30415c;
+  padding:30px;border-radius:15px;
+}
+h1{margin-top:0}
+p{color:#94a3b8;line-height:1.6}
+label{display:block;margin:18px 0 7px}
+input,select,textarea{
+  width:100%;padding:13px;border-radius:8px;
+  border:1px solid #475569;background:#0b1120;
+  color:white;font:inherit;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  width:100%;padding:14px;background:#2563eb;
+  border:0;border-radius:8px;color:white;
+  font-size:16px;cursor:pointer;margin-top:22px;
+}
+a{color:#60a5fa}
+.notice{font-size:13px;color:#fbbf24}
+</style>
+</head>
+<body>
+<div class="container">
+  <p><a href="index.html">← Back to CloudPanel</a></p>
+  <div class="card">
+    <h1>Request Website Hosting</h1>
+    <p>Tell us about the website you'd like to host.</p>
+
+    <form id="hostingForm">
+      <label for="name">Your Name</label>
+      <input id="name" required maxlength="80">
+
+      <label for="email">Email Address</label>
+      <input id="email" type="email" required maxlength="150">
+
+      <label for="website">Website Name</label>
+      <input id="website" required maxlength="80">
+
+      <label for="type">Website Type</label>
+      <select id="type">
+        <option>HTML/CSS/JavaScript</option>
+        <option>Portfolio</option>
+        <option>Business Website</option>
+        <option>Other Static Website</option>
+      </select>
+
+      <label for="details">Project Details</label>
+      <textarea id="details" required
+        placeholder="Describe your website..."></textarea>
+
+      <button type="submit">Preview Request</button>
+    </form>
+
+    <p id="result" aria-live="polite"></p>
+    <p class="notice">
+      Demo form only. Requests are not sent or stored.
+      Do not enter sensitive information.
+    </p>
+  </div>
+</div>
+<script>
+document.getElementById("hostingForm")
+  .addEventListener("submit", function(e) {
+    e.preventDefault();
+    document.getElementById("result").textContent =
+      "Form validated. Submission backend is not connected yet.";
+  });
+</script>
+</body>
+</html>
