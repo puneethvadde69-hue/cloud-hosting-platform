@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudPanel | Dashboard</title>
+<style>
+:root {
+  --bg:#0b1120; --panel:#172338; --border:#30415c;
+  --text:#f8fafc; --muted:#94a3b8; --blue:#3b82f6;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Arial,sans-serif;
+}
+aside {
+  position:fixed; width:225px; height:100vh;
+  background:#111c30; padding:22px 14px;
+  border-right:1px solid var(--border);
+}
+.logo { font-size:23px; font-weight:bold; margin:0 8px 35px; }
+.logo span { color:#60a5fa; }
+nav a {
+  display:block; padding:13px; margin:5px 0;
+  border-radius:8px; color:var(--muted);
+  text-decoration:none;
+}
+nav a:hover, nav a.active {
+  background:#263955; color:white;
+}
+main { margin-left:225px; padding:35px; }
+.subtitle { color:var(--muted); }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px; margin:30px 0;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px; padding:22px;
+}
+.card small { color:var(--muted); }
+.card h2 { font-size:29px; margin:12px 0 0; }
+.heading {
+  display:flex; justify-content:space-between;
+  align-items:center; gap:15px;
+}
+button {
+  background:var(--blue); border:0;
+  color:white; border-radius:8px;
+  padding:12px 17px; cursor:pointer;
+}
+button:hover { background:#2563eb; }
+.empty {
+  text-align:center; padding:55px 15px;
+  color:var(--muted);
+}
+.empty h3 { color:white; }
+.notice {
+  margin-top:25px; color:#fbbf24;
+  font-size:13px;
+}
+@media(max-width:850px) {
+  aside {
+    position:static; width:100%; height:auto;
+    padding:15px;
+  }
+  .logo { margin-bottom:12px; }
+  nav { display:flex; overflow-x:auto; }
+  nav a { white-space:nowrap; }
+  main { margin:0; padding:20px; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo">☁ Cloud<span>Panel</span></div>
+  <nav>
+    <a class="active" href="dashboard.html">▦ Overview</a>
+    <a href="#" onclick="comingSoon(event)">▣ Servers</a>
+    <a href="#" onclick="comingSoon(event)">⌘ Console</a>
+    <a href="#" onclick="comingSoon(event)">▤ Files</a>
+    <a href="#" onclick="comingSoon(event)">▥ Databases</a>
+    <a href="#" onclick="comingSoon(event)">◈ Billing</a>
+    <a href="index.html">← Back to website</a>
+  </nav>
+</aside>
+<main>
+  <h1>Dashboard Overview</h1>
+  <p class="subtitle">
+    Manage your game servers, bots, and applications.
+  </p>
+
+  <section class="stats">
+    <div class="card">
+      <small>Total Servers</small><h2>0</h2>
+    </div>
+    <div class="card">
+      <small>Running Servers</small><h2>0</h2>
+    </div>
+    <div class="card">
+      <small>RAM Usage</small><h2>0 GB</h2>
+    </div>
+    <div class="card">
+      <small>Disk Usage</small><h2>0 GB</h2>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="heading">
+      <h2>Your Servers</h2>
+      <button onclick="comingSoon()">+ Create Server</button>
+    </div>
+    <div class="empty">
+      <h3>No servers yet</h3>
+      <p>Your deployed servers will appear here.</p>
+    </div>
+  </section>
+
+  <p class="notice">
+    Development preview only. No live servers,
+    accounts, billing or resource monitoring are connected.
+  </p>
+</main>
+<script>
+function comingSoon(event) {
+  if (event) event.preventDefault();
+  alert("This feature will be added in a later step.");
+}
+</script>
+</body>
+</html>
