@@ -172,6 +172,11 @@ document.getElementById("commandForm").addEventListener("submit",e=>{
   input.value="";
 });
 log("[CloudPanel] Demo console initialized.");
+  if (selectedServer) {
+  log("[System] Selected server: " + selectedServer.name);
+} else {
+  log("[System] No demo server selected.");
+}
 log("[System] No server backend connected.");
 updateStatus();
 </script>
