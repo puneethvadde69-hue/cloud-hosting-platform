@@ -158,7 +158,9 @@ function control(action){
     running=true;
     log("[Demo] Simulated restart complete.");
   }
-  updateStatus();
+    updateStatus();
+  saveServerStatus();
+}
 }
 document.getElementById("commandForm").addEventListener("submit",e=>{
   e.preventDefault();
