@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Hosting Platform</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: white;
+      text-align: center;
+    }
+    header { padding: 65px 20px 35px; }
+    h1 { font-size: 40px; }
+    p { color: #aab5cc; }
+    .plans {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      padding: 30px 20px;
+    }
+    .plan {
+      background: #19243a;
+      padding: 25px;
+      border-radius: 14px;
+      width: 185px;
+      border: 1px solid #33435e;
+    }
+    .price { font-size: 30px; color: #62d5ff; }
+    button {
+      background: #3b82f6;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 22px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cloud Hosting Platform</h1>
+    <p>Host game servers, websites, bots and applications.</p>
+    <p>Simple hosting. Affordable monthly plans.</p>
+  </header>
+  <h2>Choose Your Plan</h2>
+  <div class="plans" id="plans"></div>
+  <script>
+    const plans = [
+      ["Starter", "1 GB", "0.99"],
+      ["Basic", "2 GB", "1.99"],
+      ["Standard", "4 GB", "3.99"],
+      ["Pro", "8 GB", "7.99"],
+      ["Ultra", "16 GB", "14.99"]
+    ];
+    document.getElementById("plans").innerHTML =
+      plans.map(([name, ram, price]) => `
+        <div class="plan">
+          <h2>${name}</h2>
+          <p>${ram} RAM</p>
+          <div class="price">$${price}</div>
+          <p>per month</p>
+          <button onclick="alert('Coming soon!')">
+            Select Plan
+          </button>
+        </div>
+      `).join("");
+  </script>
+</body>
+</html>
