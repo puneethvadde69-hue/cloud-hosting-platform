@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudPanel | Websites</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b1120;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+aside {
+  position: fixed;
+  width: 225px;
+  height: 100vh;
+  background: #111c30;
+  padding: 22px 14px;
+}
+.logo { font-size: 23px; font-weight: bold; margin-bottom: 35px; }
+.logo span { color: #60a5fa; }
+nav a {
+  display: block;
+  padding: 13px;
+  margin: 5px 0;
+  color: #94a3b8;
+  text-decoration: none;
+  border-radius: 8px;
+}
+nav a:hover, nav a.active {
+  background: #263955;
+  color: white;
+}
+main { margin-left: 225px; padding: 35px; }
+.card {
+  background: #172338;
+  border: 1px solid #30415c;
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 20px;
+}
+.status { color: #4ade80; }
+a.visit {
+  display: inline-block;
+  padding: 11px 18px;
+  background: #2563eb;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+small { color: #94a3b8; }
+@media(max-width: 850px) {
+  aside { position: static; width: 100%; height: auto; }
+  .logo { margin-bottom: 12px; }
+  nav { display: flex; overflow-x: auto; }
+  nav a { white-space: nowrap; }
+  main { margin: 0; padding: 20px; }
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo">☁ Cloud<span>Panel</span></div>
+  <nav>
+    <a href="dashboard.html">Overview</a>
+    <a href="servers.html">Servers</a>
+    <a class="active" href="websites.html">Websites</a>
+    <a href="console.html">Console</a>
+    <a href="index.html">Back to Home</a>
+  </nav>
+</aside>
+
+<main>
+  <h1>Hosted Websites</h1>
+  <p>Websites deployed through your hosting platform.</p>
+
+  <section class="card">
+    <small>Website #1</small>
+    <h2>Customer Demo</h2>
+    <p class="status">● Deployment verified</p>
+    <p>Platform: Cloudflare Pages</p>
+    <p>Plan: Development Test</p>
+    <a class="visit"
+       href="https://cloudpanel-customer-demo.pages.dev"
+       target="_blank" rel="noopener noreferrer">
+       Visit Website
+    </a>
+  </section>
+
+  <p><small>
+    This is a manually configured website list.
+    Automated provisioning and customer accounts
+    are not connected yet.
+  </small></p>
+</main>
+</body>
+</html>
