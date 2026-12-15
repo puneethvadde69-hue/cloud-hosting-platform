@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudPanel | Servers</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1120;color:#f8fafc;font-family:Arial,sans-serif}
+aside{position:fixed;top:0;bottom:0;width:225px;background:#111c30;padding:22px 14px;border-right:1px solid #30415c}
+.logo{font-size:23px;font-weight:bold;margin:0 8px 35px}
+.logo span{color:#60a5fa}
+nav a{display:block;padding:13px;margin:5px 0;border-radius:8px;color:#94a3b8;text-decoration:none}
+nav a:hover,nav a.active{background:#263955;color:white}
+main{margin-left:225px;padding:35px}
+p,small{color:#94a3b8}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+button{border:0;background:#3b82f6;color:white;padding:11px 15px;border-radius:8px;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+.card{background:#172338;border:1px solid #30415c;border-radius:12px;padding:22px;margin-top:20px}
+.server{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #30415c;padding:15px 0}
+.server:last-child{border-bottom:0}
+.server h3{margin:0 0 8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{background:#334155}
+.actions .danger{background:#b91c1c}
+.status{color:#fbbf24}
+.empty{text-align:center;padding:35px}
+.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.dialog{background:#172338;border:1px solid #30415c;border-radius:14px;padding:25px;width:100%;max-width:420px}
+label{display:block;margin:14px 0 6px}
+input,select{width:100%;padding:12px;background:#0b1120;border:1px solid #475569;color:white;border-radius:7px}
+.dialog-actions{display:flex;gap:10px;margin-top:20px}
+.notice{font-size:13px;color:#fbbf24;margin-top:25px}
+@media(max-width:850px){
+aside{position:static;width:100%;padding:15px}
+.logo{margin-bottom:12px}
+nav{display:flex;overflow-x:auto}
+nav a{white-space:nowrap}
+main{margin:0;padding:20px}
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo">☁ Cloud<span>Panel</span></div>
+  <nav>
+    <a href="dashboard.html">▦ Overview</a>
+    <a class="active" href="servers.html">▣ Servers</a>
+    <a href="#" onclick="comingSoon(event)">⌘ Console</a>
+    <a href="#" onclick="comingSoon(event)">▤ Files</a>
+    <a href="#" onclick="comingSoon(event)">▥ Databases</a>
+    <a href="#" onclick="comingSoon(event)">◈ Billing</a>
+    <a href="index.html">← Website</a>
+  </nav>
+</aside>
+
+<main>
+  <div class="top">
+    <div>
+      <h1>My Servers</h1>
+      <p>Manage your hosting instances.</p>
+    </div>
+    <button onclick="openModal()">+ Create Server</button>
+  </div>
+
+  <section class="card">
+    <h2>Server List</h2>
+    <div id="serverList"></div>
+  </section>
+
+  <p class="notice">
+    Demo mode: servers are stored only in this browser.
+    Controls simulate status changes; no real hosting occurs.
+  </p>
+</main>
+
+<div class="modal" id="modal">
+  <div class="dialog">
+    <h2>Create Server</h2>
+    <form id="createForm">
+      <label for="serverName">Server Name</label>
+      <input id="serverName" maxlength="40" required
+             placeholder="My Minecraft Server">
+
+      <label for="serverType">Application</label>
+      <select id="serverType">
+        <option>Minecraft Java</option>
+        <option>Discord Bot</option>
+        <option>Website</option>
+        <option>Node.js</option>
+        <option>Python</option>
+      </select>
+
+      <label for="serverRam">RAM Allocation</label>
+      <select id="serverRam">
+        <option value="1">1 GB</option>
+        <option value="2">2 GB</option>
+        <option value="4">4 GB</option>
+        <option value="8">8 GB</option>
+        <option value="16">16 GB</option>
+      </select>
+
+      <div class="dialog-actions">
+        <button type="submit">Create Demo Server</button>
+        <button type="button" onclick="closeModal()"
+                style="background:#475569">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const storageKey = "cloudpanel_demo_servers_v1";
+let servers = [];
+
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (Array.isArray(saved)) servers = saved;
+} catch {
+  servers = [];
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(servers));
+  } catch {
+    alert("Browser storage is unavailable. Changes may not persist.");
+  }
+}
+
+function openModal() {
+  document.getElementById("modal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("open");
+}
+
+function comingSoon(event) {
+  if (event) event.preventDefault();
+  alert("This feature is coming in a later step.");
+}
+
+document.getElementById("createForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("serverName").value.trim();
+  const type = document.getElementById("serverType").value;
+  const ram = Number(document.getElementById("serverRam").value);
+  if (!name) return;
+
+  servers.push({
+    id: crypto.randomUUID(),
+    name, type, ram, status: "Stopped"
+  });
+  save();
+  render();
+  e.target.reset();
+  closeModal();
+});
+
+function updateStatus(id, action) {
+  const server = servers.find(s => s.id === id);
+  if (!server) return;
+  server.status = action === "stop" ? "Stopped" : "Running (Demo)";
+  save();
+  render();
+}
+
+function deleteServer(id) {
+  if (!confirm("Delete this demo server?")) return;
+  servers = servers.filter(s => s.id !== id);
+  save();
+  render();
+}
+
+function render() {
+  const list = document.getElementById("serverList");
+  list.replaceChildren();
+
+  if (!servers.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No servers yet. Click Create Server to add a demo.";
+    list.appendChild(empty);
+    return;
+  }
+
+  for (const s of servers) {
+    const row = document.createElement("div");
+    row.className = "server";
+
+    const info = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = s.name;
+    const detail = document.createElement("small");
+    detail.textContent = `${s.type} • ${s.ram} GB RAM • `;
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = s.status;
+    detail.appendChild(status);
+    info.append(title, detail);
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    for (const [label, action] of [
+      ["Start", "start"],
+      ["Stop", "stop"],
+      ["Restart", "restart"]
+    ]) {
+      const btn = document.createElement("button");
+      btn.textContent = label;
+      btn.onclick = () => updateStatus(s.id, action);
+      actions.appendChild(btn);
+    }
+
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.className = "danger";
+    del.onclick = () => deleteServer(s.id);
+    actions.appendChild(del);
+
+    row.append(info, actions);
+    list.appendChild(row);
+  }
+}
+
+render();
+</script>
+</body>
+</html>
